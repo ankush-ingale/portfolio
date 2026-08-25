@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ankush Ingale | Computer Engineering Portfolio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#0a0a0f;color:#f5f5f7;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,92%);margin:auto}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;background:rgba(10,10,15,.78);backdrop-filter:blur(14px);border-bottom:1px solid #24242d}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:1.2rem}
+.logo span{color:#8b7cff}
+.links{display:flex;gap:26px;color:#b8b8c5;font-size:.94rem}
+.links a:hover{color:#fff}
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:70px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:60px;align-items:center}
+.badge{display:inline-block;border:1px solid #30303b;border-radius:999px;padding:7px 13px;color:#bcb9ff;background:#15141e;font-size:.85rem;margin-bottom:22px}
+h1{font-size:clamp(3rem,7vw,5.7rem);line-height:.98;letter-spacing:-.06em}
+.gradient{background:linear-gradient(90deg,#fff,#9f94ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#a8a8b5;max-width:650px;font-size:1.08rem;margin:25px 0}
+.buttons{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:12px 18px;border-radius:10px;border:1px solid #343440;background:#17171f;font-weight:650;display:inline-flex;align-items:center;gap:8px;transition:transform .15s ease,background .15s ease}
+.btn.primary{background:#fff;color:#0a0a0f;border-color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.profile{border:1px solid #2a2a34;background:linear-gradient(145deg,#15151e,#0e0e14);border-radius:24px;padding:28px}
+.avatar{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;background:#201d36;border:1px solid #4b466d;font-size:2.7rem;font-weight:800;color:#b9b1ff;margin-bottom:22px}
+.profile h3{font-size:1.35rem}.profile p{font-size:.94rem;margin:5px 0;color:#9999a7}
+.profile .cgpa{margin-top:18px;padding-top:18px;border-top:1px solid #23232d;display:flex;justify-content:space-between}
+.profile .cgpa div{text-align:center}
+.profile .cgpa strong{display:block;font-size:1.3rem;color:#f5f5f7}
+.profile .cgpa small{color:#77778a;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
+section{padding:100px 0;border-top:1px solid #191922}
+.section-label{color:#8f85ff;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:800;margin-bottom:8px}
+h2{font-size:2.2rem;letter-spacing:-.03em;margin-bottom:14px}
+.section-intro{color:#9999a7;max-width:720px;margin-bottom:34px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:#101017;border:1px solid #262630;border-radius:16px;padding:24px}
+.card h3{margin-bottom:8px}.muted{color:#9c9ca8}
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.skill{padding:15px;border:1px solid #292933;background:#101017;border-radius:12px;color:#d4d4dc}
+.skill small{display:block;color:#777784;margin-top:3px}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.project{min-height:240px;display:flex;flex-direction:column}
+.project .tag{font-size:.75rem;color:#9e96ff;margin-bottom:10px;letter-spacing:.06em}
+.project p{color:#9b9ba7;margin:10px 0 20px}
+.project ul{color:#9b9ba7;font-size:.92rem;margin:0 0 18px 18px}
+.project ul li{margin-bottom:6px}
+.tech{margin-top:auto;color:#c9c9d2;font-size:.85rem;padding-top:14px;border-top:1px solid #1e1e27}
+.timeline{border-left:1px solid #353541;padding-left:24px}
+.timeline-item{position:relative;margin-bottom:28px}
+.timeline-item:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#9288ff;left:-29px;top:8px}
+.edu-table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:14px;border:1px solid #262630}
+.edu-table th{background:#15141e;color:#bcb9ff;text-align:left;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;padding:12px 14px;font-weight:700}
+.edu-table td{padding:12px 14px;border-top:1px solid #1e1e27;color:#d4d4dc;font-size:.92rem}
+.edu-table tr:nth-child(even) td{background:#0d0d13}
+.pill-row{display:flex;flex-wrap:wrap;gap:10px}
+.pill{padding:9px 14px;border:1px solid #292933;background:#101017;border-radius:999px;font-size:.85rem;color:#d4d4dc}
+footer{padding:45px 0;color:#777784;text-align:center}
+.contact{display:flex;gap:14px;flex-wrap:wrap}
+.contact-info{display:flex;flex-wrap:wrap;gap:22px;margin-top:26px;color:#b8b8c5;font-size:.94rem}
+.contact-info span{color:#77778a;display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+@media(max-width:800px){
+ .hero-grid,.about-grid,.projects{grid-template-columns:1fr}
+ .skills{grid-template-columns:repeat(2,1fr)}
+ .links{display:none}
+ h1{font-size:3.3rem}
+ .edu-table{font-size:.8rem}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="container nav">
+    <a class="logo" href="#home">AI<span>.</span></a>
+    <div class="links">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="home">
+<section class="hero">
+<div class="container hero-grid">
+  <div>
+    <div class="badge">Final-Year Computer Engineering Student · SPPU</div>
+    <h1>Ankush <span class="gradient">Ingale.</span></h1>
+    <p>Computer Engineering student building full-stack web applications, Linux/cloud infrastructure, and AI-driven tools — with hands-on RedHat certifications in system administration and automation.</p>
+    <div class="buttons">
+      <a class="btn primary" href="#projects">View Projects</a>
+      <a class="btn" href="#contact">Contact Me</a>
+      <a class="btn" href="mailto:anshjingale92@gmail.com">Download Resume</a>
+    </div>
+  </div>
+  <div class="profile">
+    <div class="avatar">AI</div>
+    <h3>Ankush Yadav Ingale</h3>
+    <p>BE Computer Engineering · 2026</p>
+    <p>Amrutvahini College of Engineering, Sangamner</p>
+    <div class="cgpa">
+      <div><strong>7.51</strong><small>BE CGPA</small></div>
+      <div><strong>First Class</strong><small>Standing</small></div>
+      <div><strong>6</strong><small>RedHat Certs</small></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="about">
+<div class="container">
+  <div class="section-label">About</div>
+  <h2>Engineering foundation, built hands-on.</h2>
+  <p class="section-intro">A final-year Computer Engineering student with practical exposure to full-stack development, Linux system administration, and AI-driven applications — backed by academic coursework and six RedHat certifications.</p>
+  <div class="about-grid">
+    <div class="card"><h3>What I work with</h3><p class="muted">MERN-stack web development, relational &amp; document databases, Linux/cloud administration, virtualization, CI/CD automation, and core CS fundamentals — DSA, DBMS, OS, and computer networks.</p></div>
+    <div class="card"><h3>Engineering mindset</h3><p class="muted">Problem solving, debugging, version control, and team leadership — proven through internships, certifications, and self-directed infrastructure projects like a home-lab virtualization environment.</p></div>
+  </div>
+</div>
+</section>
+
+<section id="skills">
+<div class="container">
+  <div class="section-label">Skills</div>
+  <h2>Core technical skills</h2>
+  <p class="section-intro">Skills developed through SPPU coursework, certifications, an internship, and independent projects.</p>
+  <div class="skills">
+    <div class="skill">C / C++<small>Programming</small></div>
+    <div class="skill">Java<small>OOP &amp; development</small></div>
+    <div class="skill">Python<small>Programming &amp; scripting</small></div>
+    <div class="skill">JavaScript<small>Web development</small></div>
+    <div class="skill">React.js<small>Front-end</small></div>
+    <div class="skill">Node.js / Express<small>Back-end</small></div>
+    <div class="skill">MongoDB<small>NoSQL database</small></div>
+    <div class="skill">MySQL<small>RDBMS</small></div>
+    <div class="skill">Data Structures<small>Algorithms</small></div>
+    <div class="skill">DBMS<small>Database concepts</small></div>
+    <div class="skill">Operating Systems<small>Core CS</small></div>
+    <div class="skill">Computer Networks<small>Networking</small></div>
+    <div class="skill">Linux (RedHat)<small>System administration</small></div>
+    <div class="skill">Ansible<small>Automation</small></div>
+    <div class="skill">Docker<small>Containers</small></div>
+    <div class="skill">VMware / KVM<small>Virtualization</small></div>
+    <div class="skill">CI/CD<small>DevOps pipelines</small></div>
+    <div class="skill">AWS / Azure<small>Cloud fundamentals</small></div>
+    <div class="skill">REST APIs<small>Web services</small></div>
+    <div class="skill">Git / GitHub<small>Version control</small></div>
+    <div class="skill">Bash Scripting<small>Automation</small></div>
+    <div class="skill">Google Custom Search API<small>AI integration</small></div>
+    <div class="skill">Software Engineering<small>SDLC</small></div>
+    <div class="skill">Ethical Hacking Basics<small>Security</small></div>
+  </div>
+</div>
+</section>
+
+<section id="projects">
+<div class="container">
+  <div class="section-label">Projects</div>
+  <h2>Selected work</h2>
+  <p class="section-intro">Academic and self-directed projects applying core CS concepts to practical, industry-style problems.</p>
+  <div class="projects">
+    <div class="card project">
+      <div class="tag">AI · CHATBOT</div>
+      <h3>AI-Powered Groundwater Information Chatbot</h3>
+      <p>A conversational chatbot that answers environmental and groundwater queries using AI-based intent handling combined with the Google Custom Search API for real-time information retrieval.</p>
+      <div class="tech">Python · Flask · Google Custom Search API · NLP basics</div>
+    </div>
+    <div class="card project">
+      <div class="tag">FULL STACK · MERN</div>
+      <h3>Photo-Sharing Social Web Application</h3>
+      <p>A full-stack photo-sharing platform with authentication, image uploads, likes/comments, and a real-time activity feed, backed by normalized MongoDB schemas and RESTful APIs.</p>
+      <div class="tech">MongoDB · Express.js · React.js · Node.js</div>
+    </div>
+    <div class="card project">
+      <div class="tag">CLOUD · VIRTUALIZATION</div>
+      <h3>Enterprise Home-Lab &amp; Virtualization Environment</h3>
+      <p>A home lab replicating an enterprise environment — multiple VMs, configured networking, resource allocation, snapshot-based recovery, and containerized CI/CD deployments.</p>
+      <div class="tech">VMware · Docker · VirtualBox/KVM · CI/CD</div>
+    </div>
+    <div class="card project">
+      <div class="tag">LINUX · AUTOMATION</div>
+      <h3>Linux System Administration &amp; Automation Suite</h3>
+      <p>User account/permission management on a multi-user Linux system, with Bash- and Ansible-driven automation for backups, log rotation, updates, and tested disaster recovery.</p>
+      <div class="tech">Bash · RedHat Linux · Ansible</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="experience">
+<div class="container">
+  <div class="section-label">Experience &amp; Certifications</div>
+  <h2>Internship &amp; credentials</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="card">
+        <h3>Internship — Edunet Foundation (EYGDS Program)</h3>
+        <p class="muted">Feb 10 – Mar 21, 2025</p>
+        <p class="muted">Completed a structured internship covering the MEARN stack and modern web-development practices; built mini full-stack modules with front-end/back-end integration.</p>
+      </div>
+    </div>
+  </div>
+  <p class="section-intro" style="margin-top:36px">RedHat certifications and additional coursework:</p>
+  <div class="pill-row">
+    <span class="pill">RedHat System Administration I (RH124)</span>
+    <span class="pill">RedHat OpenShift Administration I (DO180)</span>
+    <span class="pill">RedHat Enterprise Linux Automation with Ansible (RH294)</span>
+    <span class="pill">RedHat — Introduction to Python Programming</span>
+    <span class="pill">Getting Started with Linux Fundamentals 9.1</span>
+    <span class="pill">Rinex Cyber Security &amp; Ethical Hacking Course</span>
+    <span class="pill">IBM SkillsBuild — Introduction to AI</span>
+    <span class="pill">Edunet Green Skills &amp; AI (Skills4Future)</span>
+  </div>
+</div>
+</section>
+
+<section id="education">
+<div class="container">
+  <div class="section-label">Education</div>
+  <h2>Academic background</h2>
+  <table class="edu-table">
+    <tr><th>Qualification</th><th>Year</th><th>Institute</th><th>University / Board</th><th>% / CGPA</th><th>Class</th></tr>
+    <tr><td>BE — Computer Engg.</td><td>2025–26</td><td>Amrutvahini College of Engineering, Sangamner</td><td>SPPU, Pune</td><td>7.51</td><td>First Class</td></tr>
+    <tr><td>TE</td><td>2024–25</td><td>Amrutvahini College of Engineering, Sangamner</td><td>SPPU, Pune</td><td>7.33</td><td>First Class</td></tr>
+    <tr><td>SE</td><td>2023–24</td><td>Amrutvahini College of Engineering, Sangamner</td><td>SPPU, Pune</td><td>6.88</td><td>First Class</td></tr>
+    <tr><td>FE</td><td>2022–23</td><td>Amrutvahini College of Engineering, Sangamner</td><td>SPPU, Pune</td><td>7.25</td><td>First Class</td></tr>
+    <tr><td>Diploma</td><td>2021–22</td><td>Shailendra Education Society's Arts, Commerce &amp; Science College</td><td>Pune Board</td><td>64.88%</td><td>First Class</td></tr>
+    <tr><td>SSC</td><td>2019–20</td><td>Subhedar Ramji Ambedkar Vidyalaya, Mumbai</td><td>Pune Board</td><td>91.80%</td><td>Distinction</td></tr>
+  </table>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+  <div class="section-label">Contact</div>
+  <h2>Let's connect.</h2>
+  <p class="section-intro">Open to software development, cloud/DevOps, and full-stack engineering roles and internships.</p>
+  <div class="contact">
+    <a class="btn primary" href="mailto:anshjingale92@gmail.com">Email Me</a>
+    <a class="btn" href="tel:+919321422764">Call</a>
+    <a class="btn" href="https://www.linkedin.com/in/ankush-ingale-141a66252" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <div class="contact-info">
+    <div><span>Email</span>anshjingale92@gmail.com</div>
+    <div><span>Phone</span>+91 93214 22764</div>
+    <div><span>Location</span>Dahisar East, Mumbai – 400068</div>
+    <div><span>LinkedIn</span>linkedin.com/in/ankush-ingale-141a66252</div>
+  </div>
+</div>
+</section>
+</main>
+
+<footer>© 2026 Ankush Yadav Ingale · Computer Engineering, SPPU</footer>
+</body>
+</html>
